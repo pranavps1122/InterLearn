@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { VerifyForgotPasswordOtp, resendOtp } from '../../services/auth.service'
+import {
+  VerifyForgotPasswordOtp,
+  resendOtp,
+} from "../../../services/auth.service";
 import { toast } from "react-toastify";
-import './VerifyForgotOtp.css'
+import "./VerifyForgotOtp.css";
 
 export default function VerifyForgotPassword() {
   const location = useLocation();
@@ -28,7 +31,7 @@ export default function VerifyForgotPassword() {
     }
 
     const interval = setInterval(() => {
-      setTimer(prev => prev - 1);
+      setTimer((prev) => prev - 1);
     }, 1000);
 
     return () => clearInterval(interval);
@@ -47,7 +50,7 @@ export default function VerifyForgotPassword() {
     try {
       const res = await VerifyForgotPasswordOtp({ email, otp });
       toast.success(res.message);
-      navigate("/reset-password",{state:{email}});
+      navigate("/reset-password", { state: { email } });
     } catch (error: any) {
       toast.error(error.response?.data?.message || "Invalid OTP");
     } finally {
@@ -72,7 +75,7 @@ export default function VerifyForgotPassword() {
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
+    return `${mins}:${secs.toString().padStart(2, "0")}`;
   };
 
   return (
@@ -87,7 +90,13 @@ export default function VerifyForgotPassword() {
         </p>
 
         <div className="auth-otp-timer">
-          <svg className="auth-timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg
+            className="auth-timer-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
             <circle cx="12" cy="12" r="10"></circle>
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
@@ -96,7 +105,9 @@ export default function VerifyForgotPassword() {
 
         <form onSubmit={handleSubmit} className="auth-verify-form">
           <div className="auth-form-group">
-            <label htmlFor="otp" className="auth-form-label">Enter OTP</label>
+            <label htmlFor="otp" className="auth-form-label">
+              Enter OTP
+            </label>
             <input
               id="otp"
               type="text"
@@ -104,7 +115,7 @@ export default function VerifyForgotPassword() {
               placeholder="000000"
               maxLength={6}
               value={otp}
-              onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, ''))}
+              onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, ""))}
               inputMode="numeric"
               required
               disabled={isLoading}
@@ -113,10 +124,10 @@ export default function VerifyForgotPassword() {
 
           <button
             type="submit"
-            className={`auth-submit-btn ${isLoading ? 'loading' : ''}`}
+            className={`auth-submit-btn ${isLoading ? "loading" : ""}`}
             disabled={isLoading || otp.length !== 6}
           >
-            {isLoading ? 'Verifying...' : 'Verify'}
+            {isLoading ? "Verifying..." : "Verify"}
           </button>
         </form>
 

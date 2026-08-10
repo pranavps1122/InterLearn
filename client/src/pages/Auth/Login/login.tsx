@@ -1,11 +1,11 @@
 // src/pages/auth/Login.tsx
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { login, GoogleAuth } from "../../services/auth.service";
+import { login, GoogleAuth } from "../../../services/auth.service";
 import { GoogleLogin } from "@react-oauth/google";
 import { toast } from "react-toastify";
 import { useDispatch } from "react-redux";
-import { loginSuccess } from "../../store/authSlice";
+import { loginSuccess } from "../../../store/authSlice";
 import "./login.css";
 
 interface LoginForm {

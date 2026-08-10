@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from 'react-router-dom'
-import { requestOtp } from "../../services/auth.service";
+import { requestOtp } from "../../../services/auth.service";
 import { toast } from "react-toastify";
 import "./Register.css";
 

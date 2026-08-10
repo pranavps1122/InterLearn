@@ -1,7 +1,8 @@
 export const REVIEWER_ROUTES = {
   ROOT: "/reviewer",
   LOGIN: "/reviewer/login",
-  RESET_PASSWORD: "/reviewer/reset-password",
+  FORGOT_PASSWORD: "/reviewer/forgot-password",
+  VERIFY_RESET_PASSWORD_OTP: "/reviewer/reset-password/verify-otp",
 
   CHILD: {
     DASHBOARD: "dashboard",

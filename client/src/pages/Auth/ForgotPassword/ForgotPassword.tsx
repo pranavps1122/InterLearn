@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useNavigate ,Link} from 'react-router-dom'
-import {requestForgotPasswordOtp} from '../../services/auth.service'
+import { useNavigate, Link } from "react-router-dom";
+import { requestForgotPasswordOtp } from "../../../services/auth.service";
 import { toast } from "react-toastify";
 import "./forgotPassword.css";
 
@@ -11,7 +11,7 @@ interface ForgotPasswordForm {
 export default function ForgotPassword() {
   const navigate = useNavigate();
   const [form, setForm] = useState<ForgotPasswordForm>({
-    email: ""
+    email: "",
   });
   const [isLoading, setIsLoading] = useState(false);
 
@@ -23,7 +23,7 @@ export default function ForgotPassword() {
       const res = await requestForgotPasswordOtp(form);
       toast.success(res.message);
       navigate("/reset-password/verify-otp", {
-        state: { email: form.email }
+        state: { email: form.email },
       });
     } catch (error: any) {
       toast.error(error.response?.data?.message || "Something went wrong");
@@ -35,8 +35,9 @@ export default function ForgotPassword() {
   return (
     <div className="forgot-password-containerOg">
       <div className="forgot-password-card">
-
-        <h2 className="forgot-password-title">Reset <span>Password</span></h2>
+        <h2 className="forgot-password-title">
+          Reset <span>Password</span>
+        </h2>
 
         <p className="forgot-password-subtitle">
           Enter your email to receive password reset instructions
@@ -44,7 +45,9 @@ export default function ForgotPassword() {
 
         <form onSubmit={handleSubmit} className="forgot-password-form">
           <div className="form-group">
-            <label htmlFor="email" className="form-label">Email</label>
+            <label htmlFor="email" className="form-label">
+              Email
+            </label>
             <input
               type="email"
               id="email"
@@ -57,11 +60,7 @@ export default function ForgotPassword() {
             />
           </div>
 
-          <button
-            type="submit"
-            className="submit-btn"
-            disabled={isLoading}
-          >
+          <button type="submit" className="submit-btn" disabled={isLoading}>
             {isLoading ? "Sending..." : "Send OTP"}
           </button>
         </form>
@@ -70,13 +69,13 @@ export default function ForgotPassword() {
         <div className="forgot-password-footer">
           <div className="footer-row">
             <span className="footer-text">Remember your password?</span>
-           <Link to='/login' className="footer-link">Login</Link>
+            <Link to="/login" className="footer-link">
+              Login
+            </Link>
           </div>
         </div>
 
-        <div className="copyright">
-          © 2024 InterLearn. All rights reserved.
-        </div>
+        <div className="copyright">© 2024 InterLearn. All rights reserved.</div>
       </div>
     </div>
   );

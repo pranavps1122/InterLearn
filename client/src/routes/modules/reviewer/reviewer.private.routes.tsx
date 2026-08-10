@@ -3,16 +3,16 @@ import { REVIEWER_ROUTES } from "@/constants/Routes/reviewer.routes";
 import ReviewerPrivateRoute from "../../guards/ReviewerPrivateRoute";
 import ReviewerLayout from "@/components/layouts/ReviewerLayout";
 const ReviewerDashboard = React.lazy(
-  () => import("@/pages/Reviewer/Dashboard")
+  () => import("@/pages/Reviewer/Dashboard/Dashboard")
 );
 
 const UpcomingDashboard = React.lazy(
-  () => import("@/pages/Reviewer/Upcomming")
+  () => import("@/pages/Reviewer/UpcomingReviews/UpcomingReviews")
 );
 
 import { Outlet } from "react-router-dom";
 import { AppRoute } from "@/routes/route.types";
-import Profile from "@/pages/Reviewer/Profile";
+import Profile from "@/pages/Reviewer/Profile/Profile";
 
 export const ReviewerPrivateRoutes: AppRoute[] = [
   {

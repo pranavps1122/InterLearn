@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from "react";
-import { useLocation, useNavigate } from 'react-router-dom'
-import { OtpVerification, resendOtp } from "../../services/auth.service";
+import { useLocation, useNavigate } from "react-router-dom";
+import { OtpVerification, resendOtp } from "../../../services/auth.service";
 import { toast } from "react-toastify";
-import './verify-otp.css'
+import "./verify-otp.css";
 
 interface VerifyOtpForm {
   otp: string;
@@ -16,13 +16,13 @@ export default function VerifyOtp() {
   const password = location.state?.password;
 
   const [form, setForm] = useState<VerifyOtpForm>({
-    otp: ""
+    otp: "",
   });
 
   const [isLoading, setIsLoading] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [resendTimer, setResendTimer] = useState(0);
-  const [timer,setTimer]=useState(30)
+  const [timer, setTimer] = useState(30);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   useEffect(() => {
@@ -31,21 +31,17 @@ export default function VerifyOtp() {
     }
   }, [email, navigate]);
 
-
-  useEffect(()=>{
-    if(timer>=1){
-      const counter = setInterval(()=>{
-        setTimer(prev=>prev-1)
-      },1000)
-      return ()=> clearInterval(counter)
+  useEffect(() => {
+    if (timer >= 1) {
+      const counter = setInterval(() => {
+        setTimer((prev) => prev - 1);
+      }, 1000);
+      return () => clearInterval(counter);
     }
-    
-  },[timer])
-
- 
+  }, [timer]);
 
   const handleOtpChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value.replace(/\D/g, '').slice(0, 6);
+    const value = e.target.value.replace(/\D/g, "").slice(0, 6);
     setForm({ otp: value });
   };
 
@@ -64,9 +60,9 @@ export default function VerifyOtp() {
         email,
         otp: form.otp,
         name,
-        password
+        password,
       });
-      
+
       toast.success(res.message || "OTP verified successfully");
       navigate("/login");
     } catch (error: any) {
@@ -82,7 +78,7 @@ export default function VerifyOtp() {
     try {
       const res = await resendOtp({ email });
       toast.success(res.message || "OTP sent successfully");
-      setTimer(30)
+      setTimer(30);
       setForm({ otp: "" });
     } catch (error: any) {
       toast.error(error.response?.data?.message || "Failed to resend OTP");
@@ -101,7 +97,13 @@ export default function VerifyOtp() {
       <div className="otp-main">
         {/* Timer badge */}
         <div className="otp-timer-badge">
-          <svg className="otp-timer-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg
+            className="otp-timer-svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
             <circle cx="12" cy="12" r="10"></circle>
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
@@ -117,7 +119,9 @@ export default function VerifyOtp() {
               <span className="otp-title-normal">Verify</span>
               <span className="otp-title-accent">OTP</span>
             </h1>
-            <p className="otp-subtitle">Enter the 6-digit code sent to your email address</p>
+            <p className="otp-subtitle">
+              Enter the 6-digit code sent to your email address
+            </p>
           </div>
 
           {/* Form section */}
@@ -143,7 +147,7 @@ export default function VerifyOtp() {
             {/* Verify Button */}
             <button
               type="submit"
-              className={`otp-submit-button ${isLoading ? 'otp-loading' : ''}`}
+              className={`otp-submit-button ${isLoading ? "otp-loading" : ""}`}
               disabled={isLoading || form.otp.length !== 6}
             >
               {isLoading ? (
@@ -152,7 +156,7 @@ export default function VerifyOtp() {
                   Verifying...
                 </>
               ) : (
-                'Verify OTP'
+                "Verify OTP"
               )}
             </button>
           </form>
@@ -180,7 +184,13 @@ export default function VerifyOtp() {
               ) : (
                 <>
                   <span className="otp-resend-text">Resend Code</span>
-                  <svg className="otp-resend-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <svg
+                    className="otp-resend-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
                     <polyline points="23 4 23 10 17 10"></polyline>
                     <path d="M20.49 15a9 9 0 1 1 .12-8.83"></path>
                   </svg>
@@ -193,14 +203,17 @@ export default function VerifyOtp() {
           <div className="otp-footer">
             <div className="otp-footer-row">
               <span className="otp-footer-text">Already have account?</span>
-              <a href="/login" className="otp-footer-link">Back to Login</a>
+              <a href="/login" className="otp-footer-link">
+                Back to Login
+              </a>
             </div>
           </div>
-          <div className="otp-copyright">© 2024 InterLearn. All rights reserved.</div>
+          <div className="otp-copyright">
+            © 2024 InterLearn. All rights reserved.
+          </div>
         </div>
 
         {/* Copyright */}
-        
       </div>
     </div>
   );
