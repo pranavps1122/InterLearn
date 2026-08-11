@@ -14,6 +14,10 @@ const VerifyForgotPassword = React.lazy(
   () => import('@/pages/Reviewer/ForgotPassword/VerifyForgotPassword')
 )
 
+const ResetPassword = React.lazy(
+  () => import('@/pages/Reviewer/ForgotPassword/ResetPassword')
+)
+
 export const ReviewerPublicRoutes: AppRoute[] = [
   {
     path: REVIEWER_ROUTES.LOGIN,
@@ -29,5 +33,10 @@ export const ReviewerPublicRoutes: AppRoute[] = [
     path : REVIEWER_ROUTES.VERIFY_RESET_PASSWORD_OTP,
     element: <VerifyForgotPassword />,
     guard: ReviewerPublicRoute,
+  },
+  {
+    path : REVIEWER_ROUTES.RESET_PASSWORD,
+    element: <ResetPassword />,
+    guard: ReviewerPublicRoute
   }
 ];

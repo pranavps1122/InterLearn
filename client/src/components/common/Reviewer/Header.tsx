@@ -31,11 +31,16 @@ export default function ReviewerHeader() {
     { id: 3, title: "Interview reminder", time: "2 hours ago" },
   ];
 
-  const handleLogout=()=>{
-    dispatch(logoutThunk())
-    navigate('/reviewer/login')
-  }
+   const handleLogout = async () =>{
+    try {
+      await dispatch(logoutThunk()).unwrap()
+      navigate('/reviewer/login',{replace:true})
+    } catch (error) {
+      console.log('error while logout',error)
+    }
+   }
 
+   
   useEffect(() => {
     const clickOutside = (event: MouseEvent) => {
       if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
