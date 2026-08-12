@@ -5,6 +5,7 @@ import {
   LogOut,
   Settings,
   HelpCircle,
+  CircleAlert
 } from "lucide-react";
 import { useAuthStatus } from "@/core/hooks/useAuthStatus";
 import { RootState } from "@/store/store";
@@ -75,8 +76,20 @@ export default function ReviewerHeader() {
         <h2 className="text-lg font-semibold text-white tracking-wide">
           Reviewer Portal
         </h2>
+        
+              {!reviewer.is_active && (
+        <div className="flex items-center gap-3 rounded-xl border border-red-400/20 bg-red-500/10 px-4 py-3 text-red-400 backdrop-blur-md">
+          <span className="text-lg"><CircleAlert size={20}/></span>
 
+          <p className="text-sm font-medium">
+             Your account has been blocked. Please contact the administrator.
+          </p>
+        </div>
+      )}
+       
+        
         {/* ---------- RIGHT ACTIONS ---------- */}
+        
         <div className="flex items-center space-x-4">
 
           {/* Notifications */}

@@ -145,6 +145,15 @@ export async function ResetForgotPassword(data:ResetPassword) {
     
 }
 
+export async function ResendOtpForgotPassword(data:resendInput) {
+  try {
+    const response = await api.post('/auth/forgot-password/resend-otp',data)
+    return response.data
+  } catch (error) {
+    console.log('errror while resend otp',error)
+  }
+}
+
 export async function GoogleAuth(data: GoogleAuthInput) {
   const response = await api.post("/auth/google", data);
 

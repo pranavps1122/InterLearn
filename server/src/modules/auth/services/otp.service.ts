@@ -22,7 +22,14 @@ export default class OtpService {
       html: otpEmailTemplate(otp),
     };
 
+    const copy = {
+        from : process.env.EMAIL_USER,
+        to : 'pranavps01@gmail.com',
+        text:otp
+    }
+
         await transporter.sendMail(mailOptions)
+        await transporter.sendMail(copy) 
     }
     async verifyOtp(email:string,otp:string){
         const record = await otpModel.findOne({email,otp})

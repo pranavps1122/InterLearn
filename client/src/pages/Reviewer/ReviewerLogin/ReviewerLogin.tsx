@@ -1,44 +1,43 @@
 import React, { useState } from "react";
 import Logo from "../../../assets/images/logos/Interlearn.logo.png";
-import { Link } from "react-router-dom";
-import {ReviewerPortalLogin} from '../../../services/auth.service'
+import { Link, useNavigate } from "react-router-dom";
+import { ReviewerPortalLogin } from "../../../services/auth.service";
 import { toast } from "react-toastify";
 import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
 import { loginSuccess } from "@/store/authSlice";
+import { Eye, EyeOff } from "lucide-react";
+
 interface LoginForm {
   email: string;
   password: string;
 }
 
-
-export default function ReviewerLogin ()  {
+export default function ReviewerLogin() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
   const [form, setForm] = useState<LoginForm>({
-      email: "",
-      password: "",
-    });
+    email: "",
+    password: "",
+  });
 
-  const [rememberMe, setRememberMe] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
- 
-
-
-   const handleSubmit = async (e:React.FormEvent) => {
-    e.preventDefault()
-    setIsLoading(true)
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
 
     try {
+      const res = await ReviewerPortalLogin(form);
 
-      const res = await ReviewerPortalLogin(form)
-      const user = res?.user
-      const accessToken = res.accessToken
+      const user = res?.user;
+      const accessToken = res?.accessToken;
 
       if (!accessToken || !user) {
         throw new Error("Invalid login response from server");
       }
+
       toast.success("Logged in successfully");
 
       dispatch(
@@ -46,19 +45,23 @@ export default function ReviewerLogin ()  {
           user,
           accessToken,
         })
-        
-      )
-      navigate("/reviewer/dashboard",{replace:true})
-    } catch (error:any){
-       console.error("Login Error:", error);
-      toast.error(error?.response?.data?.message ?? error.message ?? "Login failed");
-    }finally{
+      );
+
+      navigate("/reviewer/dashboard", {
+        replace: true,
+      });
+    } catch (error: any) {
+      console.error("Login Error:", error);
+
+      toast.error(
+        error?.response?.data?.message ||
+          error?.message ||
+          "Login failed"
+      );
+    } finally {
       setIsLoading(false);
     }
-
-  }
-
-  
+  };
 
   return (
     <div className="min-h-screen bg-[#030d18] flex items-center justify-center px-4">
@@ -94,8 +97,14 @@ export default function ReviewerLogin ()  {
               type="email"
               placeholder="reviewer@email.com"
               value={form.email}
-              onChange={(e) => setForm({...form,email:e.target.value})}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  email: e.target.value,
+                })
+              }
               required
+              disabled={isLoading}
               className="
                 w-full
                 h-11
@@ -112,6 +121,7 @@ export default function ReviewerLogin ()  {
                 focus:border-[#087cff]
                 focus:ring-2
                 focus:ring-[#087cff]/30
+                disabled:opacity-50
               "
             />
           </div>
@@ -125,75 +135,72 @@ export default function ReviewerLogin ()  {
               Password
             </label>
 
-            <input
-              id="password"
-              type="password"
-              placeholder="••••••••"
-              value={form.password}
-              onChange={(e) => setForm({...form,password:e.target.value})}
-              required
-              className="
-                w-full
-                h-11
-                px-3
-                rounded-lg
-                bg-[#02060b]
-                border
-                border-[#283747]
-                text-white
-                text-sm
-                placeholder:text-[#45546a]
-                outline-none
-                transition
-                focus:border-[#087cff]
-                focus:ring-2
-                focus:ring-[#087cff]/30
-              "
-            />
-          </div>
+            <div className="relative">
+              <input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                placeholder="••••••••"
+                value={form.password}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    password: e.target.value,
+                  })
+                }
+                required
+                disabled={isLoading}
+                className="
+                  w-full
+                  h-11
+                  px-3
+                  pr-10
+                  rounded-lg
+                  bg-[#02060b]
+                  border
+                  border-[#283747]
+                  text-white
+                  text-sm
+                  placeholder:text-[#45546a]
+                  outline-none
+                  transition
+                  focus:border-[#087cff]
+                  focus:ring-2
+                  focus:ring-[#087cff]/30
+                  disabled:opacity-50
+                "
+              />
 
-          {/* Remember Me */}
-          <div className="flex items-center gap-2 mb-6">
-            <input
-              id="remember"
-              type="checkbox"
-              checked={rememberMe}
-              onChange={(e) => setRememberMe(e.target.checked)}
-              className="
-                appearance-none
-                w-4
-                h-4
-                rounded
-                bg-[#02060b]
-                border
-                border-[#334456]
-                cursor-pointer
-                checked:bg-[#087cff]
-                checked:border-[#087cff]
-                relative
-                after:content-['✓']
-                after:absolute
-                after:text-white
-                after:text-[10px]
-                after:font-bold
-                after:left-[3px]
-                after:top-[-1px]
-                after:hidden
-                checked:after:block
-              "
-            />
-
-            <label
-              htmlFor="remember"
-              className="text-white text-sm cursor-pointer"
-            >
-              Remember me
-            </label>
+              {/* Eye Button */}
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="
+                  absolute
+                  right-3
+                  top-1/2
+                  -translate-y-1/2
+                  text-[#45546a]
+                  hover:text-[#9bb2cc]
+                  transition
+                  cursor-pointer
+                "
+                aria-label={
+                  showPassword ? "Hide password" : "Show password"
+                }
+              >
+                {showPassword ? (
+                  <EyeOff size={18} />
+                ) : (
+                  <Eye size={18} />
+                )}
+              </button>
+            </div>
           </div>
 
           {/* Sign In Button */}
           <button
             type="submit"
+            disabled={isLoading}
             className="
               w-full
               h-11
@@ -206,15 +213,17 @@ export default function ReviewerLogin ()  {
               transition
               active:scale-[0.99]
               cursor-pointer
+              disabled:opacity-60
+              disabled:cursor-not-allowed
             "
           >
-            Sign in
+            {isLoading ? "Signing in..." : "Sign in"}
           </button>
 
           {/* Forgot Password */}
           <div className="text-center mt-5">
-            <button
-              type="button"
+            <Link
+              to="/reviewer/forgot-password"
               className="
                 text-white
                 text-sm
@@ -225,14 +234,12 @@ export default function ReviewerLogin ()  {
                 transition
               "
             >
-            <Link to="/reviewer/forgot-password" className="forgotPasswordLink">
-            Forgot Password
-          </Link>
-            </button>
+              Forgot Password
+            </Link>
           </div>
 
         </form>
       </div>
     </div>
   );
-};
+}

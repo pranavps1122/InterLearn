@@ -3,6 +3,7 @@ import Logo from "../../../assets/images/logos/Interlearn.logo.png";
 import { useNavigate, useLocation } from "react-router-dom";
 import { toast } from "react-toastify";
 import { ResetForgotPassword } from "../../../services/auth.service";
+import { Eye, EyeOff } from "lucide-react";
 
 interface ResetPasswordForm {
   password: string;
@@ -22,6 +23,9 @@ const ReviewerResetPassword = () => {
   });
 
   const [isLoading, setIsLoading] = useState(false);
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -97,38 +101,64 @@ const ReviewerResetPassword = () => {
               New Password
             </label>
 
-            <input
-              id="password"
-              type="password"
-              placeholder="••••••••"
-              value={form.password}
-              onChange={(e) =>
-                setForm({
-                  ...form,
-                  password: e.target.value,
-                })
-              }
-              required
-              disabled={isLoading}
-              className="
-                w-full
-                h-11
-                px-3
-                rounded-lg
-                bg-[#02060B]
-                border
-                border-[#283747]
-                text-white
-                text-sm
-                placeholder:text-[#45546A]
-                outline-none
-                transition
-                focus:border-[#087CFF]
-                focus:ring-2
-                focus:ring-[#087CFF]/30
-                disabled:opacity-50
-              "
-            />
+            <div className="relative">
+              <input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                placeholder="••••••••"
+                value={form.password}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    password: e.target.value,
+                  })
+                }
+                required
+                disabled={isLoading}
+                className="
+                  w-full
+                  h-11
+                  px-3
+                  pr-10
+                  rounded-lg
+                  bg-[#02060B]
+                  border
+                  border-[#283747]
+                  text-white
+                  text-sm
+                  placeholder:text-[#45546A]
+                  outline-none
+                  transition
+                  focus:border-[#087CFF]
+                  focus:ring-2
+                  focus:ring-[#087CFF]/30
+                  disabled:opacity-50
+                "
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                disabled={isLoading}
+                className="
+                  absolute
+                  right-3
+                  top-1/2
+                  -translate-y-1/2
+                  text-[#45546A]
+                  hover:text-[#9BB2CC]
+                  transition
+                  cursor-pointer
+                  disabled:cursor-not-allowed
+                "
+              >
+                {showPassword ? (
+                  <EyeOff size={18} />
+                ) : (
+                  <Eye size={18} />
+                )}
+              </button>
+            </div>
           </div>
 
           {/* Confirm Password */}
@@ -140,38 +170,66 @@ const ReviewerResetPassword = () => {
               Confirm Password
             </label>
 
-            <input
-              id="confirmPassword"
-              type="password"
-              placeholder="••••••••"
-              value={form.confirmPassword}
-              onChange={(e) =>
-                setForm({
-                  ...form,
-                  confirmPassword: e.target.value,
-                })
-              }
-              required
-              disabled={isLoading}
-              className="
-                w-full
-                h-11
-                px-3
-                rounded-lg
-                bg-[#02060B]
-                border
-                border-[#283747]
-                text-white
-                text-sm
-                placeholder:text-[#45546A]
-                outline-none
-                transition
-                focus:border-[#087CFF]
-                focus:ring-2
-                focus:ring-[#087CFF]/30
-                disabled:opacity-50
-              "
-            />
+            <div className="relative">
+              <input
+                id="confirmPassword"
+                type={showConfirmPassword ? "text" : "password"}
+                placeholder="••••••••"
+                value={form.confirmPassword}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    confirmPassword: e.target.value,
+                  })
+                }
+                required
+                disabled={isLoading}
+                className="
+                  w-full
+                  h-11
+                  px-3
+                  pr-10
+                  rounded-lg
+                  bg-[#02060B]
+                  border
+                  border-[#283747]
+                  text-white
+                  text-sm
+                  placeholder:text-[#45546A]
+                  outline-none
+                  transition
+                  focus:border-[#087CFF]
+                  focus:ring-2
+                  focus:ring-[#087CFF]/30
+                  disabled:opacity-50
+                "
+              />
+
+              <button
+                type="button"
+                onClick={() =>
+                  setShowConfirmPassword(!showConfirmPassword)
+                }
+                disabled={isLoading}
+                className="
+                  absolute
+                  right-3
+                  top-1/2
+                  -translate-y-1/2
+                  text-[#45546A]
+                  hover:text-[#9BB2CC]
+                  transition
+                  cursor-pointer
+                  disabled:cursor-not-allowed
+                "
+              >
+                {showConfirmPassword ? (
+                  <EyeOff size={18} />
+                ) : (
+                  <Eye size={18} />
+                )}
+              </button>
+            </div>
           </div>
 
           {/* Reset Password */}

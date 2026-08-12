@@ -141,6 +141,28 @@ export default class AuthService {
   }
 
 
+   async resendForgotPasswordOtp(data: Partial<{ email: string }>) {
+    
+    const { email } = data;
+    if (!email) {
+      throw HttpError.BadRequest("Email is required");
+    }
+
+    const existing = await this.userRepo.findByEmail(email);
+    
+      if (!existing) {
+        throw HttpError.NotFound("Reviewer not found");
+      }
+
+    
+    
+    await this.otpService.deleteOtp(email)
+    
+    const otp = await this.otpService.generateOtp(email);
+    await this.otpService.sendOtp(email, otp);
+
+    return { message: "OTP resent successfully" };
+  }
 
 
 async login(

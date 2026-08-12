@@ -85,6 +85,11 @@ authRoute.post(
   asyncHandler(authController.forgotPassword.bind(authController))
 );
 
+authRoute.post(
+  "/forgot-password/resend-otp",
+  asyncHandler(authController.ForgotPasswordResendOtp.bind(authController))
+)
+
 // ---------- LOGOUT ----------
 
 authRoute.post(

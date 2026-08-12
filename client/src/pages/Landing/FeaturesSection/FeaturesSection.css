@@ -1,7 +1,7 @@
 /* Section */
 .features-section {
   padding: 2.5rem 1.5rem;   /* Better vertical + horizontal spacing */
-  background: #dbeafe;
+  background-color: #00060f;
 }
 
 
@@ -21,7 +21,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.15em;
-  color: #6b7280;
+  color: #ffffff;
   margin-bottom: 0.5rem;
   text-transform: uppercase;
 }
@@ -29,12 +29,12 @@
 .section-title {
   font-size: 2.25rem;
   font-weight: 700;
-  color: #001e3c;
+  color: #fdfdfd;
 }
 
 .section-subtext {
   font-size: 0.9rem;
-  color: #4b5563;
+  color: #ffffff;
   max-width: 32rem;
   margin: 1rem auto 0;
   line-height: 1.6;

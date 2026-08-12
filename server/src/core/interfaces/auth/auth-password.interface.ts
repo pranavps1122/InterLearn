@@ -14,5 +14,12 @@ export interface IAuthPasswordService{
         confirmPassword:string
     }):Promise<{message:string}>
 
+    resendForgotPasswordOtp(data:{
+        email:string;
+    }) : Promise<{ message: string }>;
+
+    
+    
+
       logout(refreshToken: string): Promise<{ message: string }>;
 }

@@ -17,7 +17,7 @@ const ReviewerForgotPassword = () => {
   const [isLoading, setIsLoading] = useState(false);
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(false)
+    setIsLoading(true)
 
     try {
        const res = await requestForgotPasswordOtp(form)
@@ -102,24 +102,25 @@ const ReviewerForgotPassword = () => {
           </div>
 
           {/* Send Reset Link */}
-          <button
+            
+           <button
             type="submit"
-            className="
-              w-full
-              h-11
-              rounded-lg
-              bg-[#F1F3F7]
-              text-black
-              text-sm
-              font-medium
-              hover:bg-white
-              transition
-              active:scale-[0.99]
-              cursor-pointer
-            "
-          >
-            Send otp
-          </button>
+            disabled={isLoading}
+            className="flex w-full h-11 items-center justify-center gap-2 rounded-lg bg-[#F1F3F7] text-sm font-medium text-black transition-all duration-200 hover:bg-white active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+            >
+            {isLoading ? (
+                <>
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-black/30 border-t-black" />
+                Sending...
+                </>
+            ) : (
+                "Send OTP"
+            )}
+            </button>
+
+          
+          
+          
 
           {/* Back to Sign In */}
           <div className="text-center mt-5">

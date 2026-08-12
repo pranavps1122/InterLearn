@@ -144,6 +144,15 @@ async refreshToken(req:Request,res:Response,next:NextFunction){
     }
   }
 
+  async ForgotPasswordResendOtp(req: Request, res: Response, next: NextFunction) {
+    try {
+      const result = await this.authService.resendForgotPasswordOtp(req.body)
+      return res.status(HTTP_STATUS.OK).json(SuccessResponse(result.message, null, HTTP_STATUS.OK));
+    } catch (err) {
+      return next(err);
+    }
+  }
+
   async logout(req: Request, res: Response, next: NextFunction) {
   try {
     const refreshToken = req.cookies?.refreshToken;

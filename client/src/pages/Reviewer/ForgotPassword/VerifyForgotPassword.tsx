@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Logo from "../../../assets/images/logos/Interlearn.logo.png";
-import { VerifyForgotPasswordOtp } from "../../../services/auth.service";
+import { ResendOtpForgotPassword, VerifyForgotPasswordOtp } from "../../../services/auth.service";
 import { toast } from "react-toastify";
 import { useLocation, useNavigate } from "react-router-dom";
+
 
 const ReviewerVerifyOtp = () => {
   const navigate = useNavigate();
@@ -12,6 +13,49 @@ const ReviewerVerifyOtp = () => {
 
   const [otp, setOtp] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [timer,setTimer]= useState(60)  
+  const [canResend,setCanResend]=useState(false)
+  const [isResending,setIsResending] = useState(false)
+
+
+useEffect(()=>{
+    if(timer===0){
+        setCanResend(true)
+        return
+    }
+const interval = setInterval(()=>{
+    setTimer(prev=>prev-1)
+},1000)
+return ()=>clearInterval(interval)
+},[timer])
+
+
+const handleResendOtp = async () =>{
+    if(isResending){
+        return
+    }
+    setIsResending(true)
+    
+    try {
+        const res = await ResendOtpForgotPassword({email})
+        toast.success(res.message)
+        setTimer(60)
+        setCanResend(false);
+        setOtp('')
+        
+    } catch (error) {
+         toast.error(error.response?.data?.message || "Failed to resend OTP");
+         setCanResend(true)
+    } finally {
+        setIsResending(false)
+    }
+}
+
+
+
+
+  
+
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -129,6 +173,34 @@ const ReviewerVerifyOtp = () => {
             />
           </div>
 
+          <div className="text-center mt-5">
+              {canResend?(
+                <button type="button"
+                 className="cursor-pointer text-sm"
+                
+                onClick={handleResendOtp}
+                >
+                    {isResending?(
+                        <span className="text-white opacity-50 text-sm">
+                            Sending...
+                        </span>
+                
+                    ):
+                    <>
+                     <span className="text-white opacity-50 text-sm">Didn't receive the OTP?{" "}</span>
+                      <span className="text-[#4D8CFF] hover:text-white transition">Resend</span>
+                    </>
+                    }
+                </button>
+              ):
+              <span
+              className="text-white opacity-50 text-sm"
+              >
+               Didn't receive the OTP? Resend in {timer}
+              </span>
+              }
+          </div>
+
           {/* Verify OTP */}
           <button
             type="submit"
@@ -136,6 +208,7 @@ const ReviewerVerifyOtp = () => {
             className="
               w-full
               h-11
+              mt-5
               rounded-lg
               bg-[#F1F3F7]
               text-black
